@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+results/fields.nc
+results/fields.zarr/
+results/fields.h5
+results/ledger.parquet
+results/pinn_surrogate.onnx
+results/hpc_shards/
+logs/

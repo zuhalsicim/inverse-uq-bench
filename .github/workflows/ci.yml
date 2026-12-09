@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-and-nanobind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ ninja-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure and build C++20 core + GoogleTest + nanobind
+        run: |
+          python -m pip install --upgrade pip nanobind numpy scipy
+          cmake -S . -B build -G Ninja -DINVERSE_UQ_BUILD_TESTS=ON -DINVERSE_UQ_BUILD_PYTHON=ON
+          cmake --build build --parallel
+      - name: Run GoogleTest suite
+        run: ctest --test-dir build --output-on-failure
+      - name: Verify nanobind C++20 extension parity against SciPy sparse
+        run: |
+          cp build/_core*.so src/inverse_uq_bench/
+          PYTHONPATH=src python -c "
+          import numpy as np
+          from inverse_uq_bench.fem_ref import solve_fem_2d
+          from inverse_uq_bench.zernike_lm import eval_zernike_basis, sample_unit_disk
+          a = solve_fem_2d(32, kappa=1.0, reaction=2.5, prefer_cpp=True)
+          b = solve_fem_2d(32, kappa=1.0, reaction=2.5, prefer_cpp=False)
+          assert a.backend == 'cpp20' and b.backend == 'scipy'
+          diff = float(np.max(np.abs(a.u - b.u)))
+          print(f'C++20 vs SciPy max |u_cpp - u_py| = {diff:.3e}')
+          assert diff < 1e-11
+          x, y = sample_unit_disk(20)
+          zb_cpp = eval_zernike_basis(x, y, 15, prefer_cpp=True)
+          zb_py = eval_zernike_basis(x, y, 15, prefer_cpp=False)
+          zdiff = float(np.max(np.abs(zb_cpp - zb_py)))
+          print(f'C++20 vs Python Zernike max diff = {zdiff:.3e}')
+          assert zdiff < 1e-13
+          "
+
+  python-uq-and-cf-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Lint with ruff
+        run: ruff check src tests hpc
+      - name: Run pytest suite
+        run: pytest -v
+      - name: Run reproducible benchmark CLI
+        run: python -m inverse_uq_bench.run_benchmark

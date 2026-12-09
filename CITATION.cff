@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "inverse-uq-bench: C++20 FEM, Zernike Levenberg-Marquardt, PINN/ONNX, Conformal UQ, and CF-1.8 Benchmark"
+message: "If you use this software or benchmark, please cite it as below."
+type: software
+authors:
+  - family-names: Karadavut
+    given-names: Zuhal
+    orcid: "https://orcid.org/0009-0008-0228-3282"
+repository-code: "https://github.com/zuhalsicim/inverse-uq-bench"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-09"

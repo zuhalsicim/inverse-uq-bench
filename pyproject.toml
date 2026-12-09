@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inverse-uq-bench"
+version = "0.1.0"
+description = "C++20 2D FEM, Noll Zernike Levenberg-Marquardt, PINN/ONNX parity, Split Conformal UQ, GP Bayesian Optimization, and CF-1.8 scientific storage benchmark"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Zuhal Karadavut" }]
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.1",
+  "h5py>=3.12",
+  "netCDF4>=1.7",
+  "numpy>=2.0",
+  "onnx>=1.17",
+  "onnxruntime>=1.20",
+  "onnxscript>=0.2",
+  "pyarrow>=18.0",
+  "scikit-learn>=1.6",
+  "scipy>=1.14",
+  "torch>=2.5",
+  "xarray>=2025.1",
+  "zarr>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

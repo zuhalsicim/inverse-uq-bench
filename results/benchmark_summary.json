@@ -1,0 +1,82 @@
+{
+  "fem_backend": "scipy",
+  "fem_convergence": [
+    {
+      "grid_n": 8,
+      "h": 0.125,
+      "l2_error": 0.02087109071558227,
+      "h1_seminorm_error": 0.43198207809220873,
+      "l2_rate": 0.0,
+      "h1_rate": 0.0,
+      "cg_iterations": 15
+    },
+    {
+      "grid_n": 16,
+      "h": 0.0625,
+      "l2_error": 0.0052773490451501395,
+      "h1_seminorm_error": 0.21756108295621646,
+      "l2_rate": 1.9836206851836176,
+      "h1_rate": 0.9895509473955352,
+      "cg_iterations": 36
+    },
+    {
+      "grid_n": 32,
+      "h": 0.03125,
+      "l2_error": 0.0013231432710934256,
+      "h1_seminorm_error": 0.10897857487854487,
+      "l2_rate": 1.9958441205509432,
+      "h1_rate": 0.997375982339731,
+      "cg_iterations": 72
+    },
+    {
+      "grid_n": 64,
+      "h": 0.015625,
+      "l2_error": 0.0003310253538531084,
+      "h1_seminorm_error": 0.05451410029171136,
+      "l2_rate": 1.9989556612391017,
+      "h1_rate": 0.9993431877572357,
+      "cg_iterations": 139
+    }
+  ],
+  "zernike_inverse": {
+    "backend": "scipy",
+    "irradiance": 1.199499549504218,
+    "visibility": 0.850792550844967,
+    "rmse_intensity": 0.014973735283654163,
+    "wavefront_rms_error": 0.0019824769430954055,
+    "crlb_rms_bound": 0.0006186003860758732,
+    "iterations": 7,
+    "converged": true
+  },
+  "pinn_vs_fem": {
+    "kappa": 1.0,
+    "reaction": 2.5,
+    "epochs": 350,
+    "final_pde_residual_rms": 0.32675519585609436,
+    "pinn_l2_error": 0.0016366516693243835,
+    "fem32_l2_error": 0.0013231432710934256,
+    "fem64_l2_error": 0.0003310253538531084,
+    "onnx_max_abs_diff": 2.980232238769531e-07,
+    "onnx_path": "results\\pinn_surrogate.onnx"
+  },
+  "uq_and_bo": {
+    "nominal_coverage": 0.9,
+    "naive_id_coverage": 0.7666666666666667,
+    "naive_coarse_to_fine_coverage": 0.08333333333333333,
+    "conformal_fine_coverage": 0.9666666666666667,
+    "gp_fine_coverage": 0.9,
+    "naive_mean_width": 0.016937924548983574,
+    "conformal_mean_width": 0.10175594687461853,
+    "coarse_mesh_bias_mean": 0.015038711859574887,
+    "bo_best_error": 0.0020605755028474393,
+    "random_best_error": 0.006647788014280009,
+    "bo_evaluations": 24
+  },
+  "cf_archive": {
+    "netcdf_max_abs_diff": 0.0,
+    "zarr_max_abs_diff": 0.0,
+    "hdf5_max_abs_diff": 0.0,
+    "parquet_rows": 4,
+    "duckdb_min_l2_error": 0.0003310253538531084
+  }
+}
