@@ -9,7 +9,7 @@ This repository measures that failure mode end to end across five coupled module
 1. **C++20 + OpenMP + GoogleTest + `nanobind` core (`cpp/`):**
    - 2D P1 triangular Finite Element Method (FEM) solver for $-\nabla \cdot (\kappa \nabla u) + c u = f$ on $[0, 1]^2$ with CSR sparse assembly and Jacobi-preconditioned Conjugate Gradient.
    - Orthonormal Noll Zernike wavefront basis ($Z_1 \dots Z_{15}$) and analytical-Jacobian Levenberg-Marquardt nonlinear least-squares interferogram inversion.
-   - Verified bit-equivalent against the pure-Python SciPy sparse reference (`< 1e-11` max nodal difference in CI).
+   - Verified numerically equivalent against the pure-Python SciPy sparse reference (`< 1e-11` max nodal difference in CI).
 2. **PINN vs. FEM & ONNX parity (`src/inverse_uq_bench/pinn_vs_fem.py`):**
    - Hard-Dirichlet PyTorch PINN compared directly against P1 FEM $L^2$ error, exported to ONNX and checked in `onnxruntime`.
 3. **Uncertainty Quantification & Bayesian Optimization (`src/inverse_uq_bench/uq_calibration.py`):**
